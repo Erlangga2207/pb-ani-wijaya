@@ -6,6 +6,7 @@ use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SaleInvoiceController;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 
 // ============================================
 // PUBLIC ROUTES (Website untuk pengunjung)
@@ -20,6 +21,17 @@ $publicPages = function () {
     Route::get('/galeri', [HomeController::class, 'galeri'])->name('gallery');
     Route::get('/kontak', [HomeController::class, 'kontak'])->name('contact');
 };
+
+// File upload (foto/video galeri) dari disk public. Bila symlink public/storage ada, server melayani langsung
+// dan route ini tidak tersentuh; di Hostinger symlink() mati, jadi Laravel yang melayani.
+Route::get('/storage/{path}', function (string $path) {
+    abort_if(str_contains($path, '..') || ! Storage::disk('public')->exists($path), 404);
+
+    return response()->file(Storage::disk('public')->path($path), [
+        'Cache-Control' => 'public, max-age=604800',
+        'X-Content-Type-Options' => 'nosniff',
+    ]);
+})->where('path', '.*')->name('storage.public');
 
 Route::middleware(SetLocale::class)->group($publicPages);
 

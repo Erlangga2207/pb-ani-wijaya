@@ -67,7 +67,10 @@ class RootHtaccessTest extends TestCase
         $this->assertDoesNotMatchRegularExpression('/^\s*RewriteRule\s+\S+\s+https?:/mi', $htaccess);
         $this->assertStringContainsString('Options -Indexes', $htaccess);
 
-        foreach (['storage/.htaccess', 'bootstrap/.htaccess'] as $file) {
+        // storage/.htaccess sengaja tidak ada: Apache/LiteSpeed memeriksanya sebelum rewrite, sehingga /storage/gallery/* ikut 403.
+        $this->assertFileDoesNotExist(base_path('storage/.htaccess'));
+
+        foreach (['storage/framework/.htaccess', 'storage/logs/.htaccess', 'storage/app/private/.htaccess', 'bootstrap/.htaccess'] as $file) {
             $this->assertMatchesRegularExpression('/^Require all denied$/m', file_get_contents(base_path($file)), $file);
         }
     }

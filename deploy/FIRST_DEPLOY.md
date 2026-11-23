@@ -128,7 +128,7 @@ cp ~/domains/aniwijaya.com/pb-ani-wijaya/deploy/public_html/{index.php,.htaccess
 |---|---|
 | Error 500 / halaman putih | `tail -n 50 ~/domains/aniwijaya.com/pb-ani-wijaya/storage/logs/laravel-$(date +%F).log` |
 | "No application encryption key" | `php artisan key:generate --force` lalu `php artisan optimize` |
-| Foto galeri tidak tampil (404) | `ls -la ~/domains/aniwijaya.com/public_html/storage` — symlink harus ada; buat ulang dengan perintah `ln -s` di B5 |
+| Foto galeri tidak tampil | Tidak perlu symlink: `/storage/*` dilayani Laravel (route `storage.public`). Pastikan `storage/.htaccess` **tidak** ada (membuat `/storage/*` jadi 403) dan file ada di `storage/app/public/gallery/` |
 | CSS admin hilang / error `filemtime` | `public_html/css/admin.css` harus ada → `cp -r public/. ../public_html/` lalu salin ulang `index.php` & `.htaccess` versi server |
 | Website tertahan "mode perawatan" | `cd ~/domains/aniwijaya.com/pb-ani-wijaya && php artisan up` |
 | Perubahan `.env` tidak berlaku | `php artisan optimize` (config di-cache) |
