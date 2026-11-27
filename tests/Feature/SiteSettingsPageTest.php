@@ -31,7 +31,7 @@ class SiteSettingsPageTest extends TestCase
 
         $this->assertSame('Ketan Terbaik Indramayu', SiteSetting::get('hero_title'));
         $this->get('/')->assertSee('Ketan Terbaik Indramayu');
-        $this->assertSame(25, SiteSetting::count()); // 21 key lama + 2 key SEO + alamat pabrik + TikTok, tidak ada yang hilang
+        $this->assertSame(26, SiteSetting::count()); // 21 key lama + 2 key SEO + alamat pabrik + TikTok + logo, tidak ada yang hilang
     }
 
     public function test_invalid_url_is_rejected(): void

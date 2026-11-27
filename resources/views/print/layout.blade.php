@@ -52,7 +52,7 @@
         @yield('watermark')
         <div class="head">
             <div class="brand">
-                <img src="{{ asset('images/logo.png') }}" alt="">
+                <img src="{{ logo_url() }}" alt="">
                 <div>
                     <h1>{{ $setting('company_name', 'PB. Ani Wijaya') }}</h1>
                     <p>{{ $setting('contact_address') }}</p>

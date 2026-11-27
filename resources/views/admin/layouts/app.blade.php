@@ -23,7 +23,7 @@
 <div class="admin">
     <aside class="admin-sidebar">
         <a href="{{ route('admin.dashboard') }}" class="admin-brand">
-            <img src="{{ asset('images/logo.png') }}" alt="">
+            <img src="{{ logo_url() }}" alt="">
             <span>PB. Ani Wijaya</span>
         </a>
         <nav class="admin-nav" aria-label="Menu utama">
@@ -34,7 +34,7 @@
     <div class="admin-main">
         <header class="admin-topbar">
             <a href="{{ route('admin.dashboard') }}" class="admin-brand d-lg-none">
-                <img src="{{ asset('images/logo.png') }}" alt="">
+                <img src="{{ logo_url() }}" alt="">
                 <span>PB. Ani Wijaya</span>
             </a>
             <div class="d-none d-lg-flex align-items-center gap-3">

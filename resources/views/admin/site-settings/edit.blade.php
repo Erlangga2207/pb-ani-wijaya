@@ -14,7 +14,7 @@
         <p class="small text-ink-2 mb-0 mt-2">Teks yang belum diterjemahkan tampil dalam Bahasa Indonesia di versi bahasa tersebut.</p>
     </x-admin::panel>
 
-    <form method="POST" action="{{ route('admin.site-settings.update') }}" style="max-width:820px">
+    <form method="POST" action="{{ route('admin.site-settings.update') }}" enctype="multipart/form-data" style="max-width:820px">
         @csrf
         @method('PUT')
 
@@ -29,7 +29,11 @@
                     @else
                         <div class="mb-3">
                             <label for="setting-{{ $setting->key }}" class="form-label">{{ $setting->label }}</label>
-                            @if ($setting->type === 'textarea')
+                            @if ($setting->type === 'image')
+                                <div class="mb-2"><img src="{{ logo_url() }}" alt="" width="96" height="96" style="object-fit:contain"></div>
+                                <input id="setting-{{ $setting->key }}" name="{{ $name }}" type="file" accept="image/png,image/jpeg,image/webp"
+                                       @class(['form-control', 'is-invalid' => $errors->has($dot)])>
+                            @elseif ($setting->type === 'textarea')
                                 <textarea id="setting-{{ $setting->key }}" name="{{ $name }}" rows="3" maxlength="5000"
                                           @class(['form-control', 'is-invalid' => $errors->has($dot)])>{{ old($dot, $setting->value) }}</textarea>
                             @else

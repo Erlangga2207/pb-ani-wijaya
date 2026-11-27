@@ -16,7 +16,7 @@
     <div class="relative z-10 text-center px-5 max-w-4xl mx-auto py-20">
 
         <div class="flex justify-center mb-8" data-aos="fade-down">
-            <img src="{{ asset('images/logo.png') }}"
+            <img src="{{ logo_url() }}"
                  alt="{{ __('PB. Ani Wijaya Logo') }}"
                  class="w-36 h-36 md:w-48 md:h-48 object-contain drop-shadow-2xl">
         </div>

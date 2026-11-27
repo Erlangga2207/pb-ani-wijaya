@@ -18,6 +18,7 @@ class SiteSettingSeeder extends Seeder
             ['key' => 'hero_description', 'group' => 'hero', 'label' => 'Deskripsi hero', 'type' => 'textarea', 'order' => 4],
 
             // Company Info
+            ['key' => 'site_logo', 'value' => '', 'group' => 'general', 'label' => 'Logo', 'type' => 'image', 'description' => 'PNG persegi, minimal 512x512 px, maks. 2 MB. Dipakai di website, panel, nota, dan ikon tab/Google.', 'order' => 0],
             ['key' => 'company_name', 'value' => 'PB. Ani Wijaya', 'group' => 'general', 'label' => 'Nama perusahaan', 'type' => 'text', 'order' => 1],
             ['key' => 'company_tagline', 'group' => 'general', 'label' => 'Tagline', 'type' => 'text', 'order' => 2],
             ['key' => 'company_nib', 'value' => '1412210030165', 'group' => 'general', 'label' => 'Nomor NIB', 'type' => 'text', 'order' => 3],

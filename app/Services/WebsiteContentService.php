@@ -63,13 +63,21 @@ class WebsiteContentService
      */
     public function updateSettings(array $values): void
     {
-        DB::transaction(function () use ($values) {
+        $oldFiles = [];
+
+        DB::transaction(function () use ($values, &$oldFiles) {
             foreach (SiteSetting::all() as $setting) {
                 if (! array_key_exists($setting->key, $values)) {
                     continue;
                 }
 
                 $value = $values[$setting->key];
+
+                if ($value instanceof UploadedFile) {
+                    $oldFiles[] = $setting->value;
+                    $value = $value->store('settings', 'public');
+                }
+
                 $setting->value = $setting->is_translatable
                     ? json_encode($value, JSON_UNESCAPED_UNICODE)
                     : $value;
@@ -80,6 +88,9 @@ class WebsiteContentService
                 }
             }
         });
+
+        // File lama dihapus setelah path baru tersimpan.
+        Storage::disk('public')->delete(array_filter($oldFiles));
     }
 
     /** Isi atribut biasa + terjemahan. Bahasa yang tidak dikirim/dikosongkan dihapus (tampil versi bahasa default). */
