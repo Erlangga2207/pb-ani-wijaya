@@ -25,8 +25,8 @@
     @include('partials.seo', ['basePage' => $basePage])
 
     {{-- Favicon (placeholder, ganti nanti) --}}
-    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
-<link rel="apple-touch-icon" href="{{ asset('images/logo.png') }}">
+    <link rel="icon" type="image/png" href="{{ logo_url() }}">
+<link rel="apple-touch-icon" href="{{ logo_url() }}">
 
     {{-- Tailwind CSS --}}
     <script src="https://cdn.tailwindcss.com"></script>

@@ -6,7 +6,7 @@
             <div class="md:col-span-2 space-y-4">
                 <div class="flex items-center gap-3">
                     <div class="w-14 h-14 bg-white rounded-full p-1 flex items-center justify-center">
-                        <img src="{{ asset('images/logo.png') }}"
+                        <img src="{{ logo_url() }}"
                              alt="{{ __('PB. Ani Wijaya Logo') }}"
                              class="w-full h-full object-contain">
                     </div>

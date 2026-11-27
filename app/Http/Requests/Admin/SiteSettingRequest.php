@@ -5,8 +5,9 @@ namespace App\Http\Requests\Admin;
 use App\Http\Requests\Admin\Concerns\TranslatableRules;
 use App\Models\SiteSetting;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\UploadedFile;
 
-// Aturan dibentuk dari tabel site_settings: tipe url/email divalidasi, teks terjemahan wajib di ID.
+// Aturan dibentuk dari tabel site_settings: tipe url/email/image divalidasi, teks terjemahan wajib di ID.
 class SiteSettingRequest extends FormRequest
 {
     use TranslatableRules;
@@ -28,6 +29,7 @@ class SiteSettingRequest extends FormRequest
             $rules[$field] = match ($setting->type) {
                 'url' => ['nullable', 'url', 'max:2000'],
                 'email' => ['nullable', 'email', 'max:255'],
+                'image' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:2048'],
                 default => ['nullable', 'string', "max:{$max}"],
             };
         }
@@ -51,7 +53,11 @@ class SiteSettingRequest extends FormRequest
     /** [key => nilai] untuk setting biasa, [key => [locale => teks]] untuk yang bisa diterjemahkan. */
     public function settingValues(): array
     {
+        $imageKeys = SiteSetting::where('type', 'image')->pluck('key')->all();
+
+        // Gambar tanpa file baru dilewati supaya gambar lama tetap.
         return collect($this->validated('settings'))
+            ->reject(fn ($value, $key) => in_array($key, $imageKeys, true) && ! $value instanceof UploadedFile)
             ->map(fn ($value) => is_array($value) ? $this->cleanTranslations($value) : $value)
             ->all();
     }

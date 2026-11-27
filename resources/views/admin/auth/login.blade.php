@@ -8,7 +8,7 @@
 <main class="login-latar">
     <div class="kotak login-kotak">
         <div class="text-center mb-4">
-            <img src="{{ asset('images/logo.png') }}" alt="PB. Ani Wijaya" width="72" height="72" style="object-fit:contain">
+            <img src="{{ logo_url() }}" alt="PB. Ani Wijaya" width="72" height="72" style="object-fit:contain">
             <h1 class="mt-2 mb-0">Masuk ke panel</h1>
         </div>
 

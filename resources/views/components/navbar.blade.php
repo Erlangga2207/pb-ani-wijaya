@@ -8,7 +8,7 @@
 
             {{-- Logo / Brand --}}
             <a href="{{ localized_route('home') }}" class="flex items-center gap-3 group">
-                <img src="{{ asset('images/logo.png') }}"
+                <img src="{{ logo_url() }}"
                      alt="{{ __('PB. Ani Wijaya Logo') }}"
                      class="w-14 h-14 object-contain group-hover:scale-110 transition-transform duration-300">
                 <div class="hidden sm:block">

@@ -33,7 +33,7 @@
             'name' => $companyName,
             'description' => $setting('seo_meta_description'),
             'url' => localized_route('home'),
-            'logo' => asset('images/logo.png'),
+            'logo' => logo_url(),
             'image' => $ogImage,
             'telephone' => $phone,
             'email' => $setting('contact_email'),

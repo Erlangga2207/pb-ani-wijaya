@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\SiteSetting;
+
 if (! function_exists('localized_route')) {
     /**
      * URL halaman publik sesuai bahasa: bahasa default tanpa prefix (/produk), lainnya /en/produk.
@@ -14,5 +16,15 @@ if (! function_exists('localized_route')) {
         }
 
         return route('localized.'.$name, ['locale' => $locale] + $parameters);
+    }
+}
+
+if (! function_exists('logo_url')) {
+    /** Logo dari Pengaturan Website; belum diupload → logo bawaan. */
+    function logo_url(): string
+    {
+        $path = SiteSetting::get('site_logo');
+
+        return $path ? asset('storage/'.$path) : asset('images/logo.png');
     }
 }
